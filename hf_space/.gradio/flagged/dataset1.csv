@@ -1,0 +1,4 @@
+Température actuelle (°C),Humidité (%),Pression (millibars),Vitesse du vent (km/h),Visibilité (km),Prédiction,timestamp
+25,65,1013,12,10,"🌡️ **Température prédite du lendemain : 25.27 °C**
+
+🤖 Modèle utilisé : `RandomForest`",2026-12-29 00:50:38.928682

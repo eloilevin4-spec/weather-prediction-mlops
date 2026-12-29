@@ -1,0 +1,18 @@
+train:
+  test_size: 0.2
+  random_state: 42
+  target: target_temp_next_day
+
+features:
+  - temperature
+  - humidity
+  - pressure
+  - wind_speed
+  - visibility
+
+models:
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+  decision_tree:
+    max_depth: 10
