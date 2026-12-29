@@ -1,0 +1,38 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/raw/weatherHistory.csv
+      hash: md5
+      md5: b272c61c35b2b5fb5543608f5cd52c52
+      size: 16294377
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: ace9b9faea64c0dbdcd93bc29c14517c
+      size: 1806
+    outs:
+    - path: data/processed/weather_clean.csv
+      hash: md5
+      md5: 1fc3b672aad934492904034c3957b5a4
+      size: 12119509
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/weather_clean.csv
+      hash: md5
+      md5: 1fc3b672aad934492904034c3957b5a4
+      size: 12119509
+    - path: params.yaml
+      hash: md5
+      md5: f824cce04cad3f1655bb352dc1632378
+      size: 274
+    - path: src/train.py
+      hash: md5
+      md5: b2828a3a5e72487618bd9891684a8ea0
+      size: 2725
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 102ecc6fc1d9caded528abfbcab9395f
+      size: 19115925

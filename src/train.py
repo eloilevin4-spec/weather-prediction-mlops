@@ -53,7 +53,11 @@ def main():
             metrics = evaluate(model, X_test, y_test)
             mlflow.log_params(model.get_params())
             mlflow.log_metrics(metrics)
-            mlflow.sklearn.log_model(model, name)
+            mlflow.sklearn.log_model(
+                 model,
+                name=name,
+                skops_trusted_types=["sklearn.tree._tree.Tree"]
+)
             print(f"🔧 {name}: MAE={metrics['MAE']:.3f} RMSE={metrics['RMSE']:.3f} R2={metrics['R2']:.3f}")
             if metrics["RMSE"] < best_rmse:
                 best_rmse, best_model, best_name = metrics["RMSE"], model, name

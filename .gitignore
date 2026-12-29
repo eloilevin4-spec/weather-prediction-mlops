@@ -1,5 +1,4 @@
-@"
-venv/
+﻿venv/
 __pycache__/
 *.pyc
 models/model.pkl
@@ -7,4 +6,4 @@ mlruns/
 data/processed/*.csv
 monitoring/drift_report.html
 .hf_space/
-"@ | Out-File -Encoding utf8 .gitignore
+mlflow.db
