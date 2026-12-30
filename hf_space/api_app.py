@@ -5,6 +5,7 @@ import gradio as gr
 import joblib
 import numpy as np
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
 
@@ -69,13 +70,18 @@ def make_prediction(temperature, humidity, pressure, wind_speed, visibility):
     return round(prediction, 2)
 
 
+# ============================================================
+# PAGE D'ACCUEIL : REDIRECTION VERS GRADIO
+# ============================================================
+
 @api.get("/")
 def root():
-    return {
-        "message": "Weather Prediction API",
-        "model": model_name
-    }
+    return RedirectResponse(url="/ui", status_code=307)
 
+
+# ============================================================
+# ENDPOINT DE PREDICTION
+# ============================================================
 
 @api.post("/predict", response_model=WeatherOutput)
 def predict(data: WeatherInput):
