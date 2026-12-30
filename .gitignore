@@ -7,3 +7,7 @@ data/processed/*.csv
 monitoring/drift_report.html
 .hf_space/
 mlflow.db
+# Protection des cles API
+.env
+.env.*
+!.env.example
